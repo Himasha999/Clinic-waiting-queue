@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clinical Patient Queue Management System - MediCare Clinic</title>
+    <link rel="stylesheet" href="css/style-professional.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1 class="clinic-title">Clinical Patient Queue Management</h1>
+            <p class="subtitle">Integrated Clinic Operations System</p>
+            <p class="description">Complete patient registration, queue scheduling, emergency handling, and clinic workflow optimization</p>
+        </header>
+
+        <div class="main-content">
+        <div class="two-column-layout">
+            <div class="left-panel">
+                <div class="panel-header">Primary Actions</div>
+                
+                <!-- Add Patient Section -->
+                <section class="input-section">
+                    <input 
+                        type="text" 
+                        id="patientInput" 
+                        placeholder="Enter patient name or ID..."
+                        autocomplete="off"
+                    >
+                    <button id="addPatientBtn">Add Patient</button>
+                </section>
+
+                <!-- Serve Patient Button -->
+                <div style="margin-bottom: 35px;">
+                    <button id="serveNextBtn" style="width: 100%;">
+                        ▶️ Serve Next Patient
+                    </button>
+                </div>
+
+                <!-- Served Patient Display -->
+                <div class="display-section">
+                    <div class="section-title">👨‍⚕️ Currently Serving</div>
+                    <div id="servedPatientDisplay">
+                        <p>No patient being served</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="right-panel">
+                <div class="panel-header">Queue Information</div>
+                
+                <!-- Next Patient Display -->
+                <div class="display-section">
+                    <div class="section-title">⏭️ Next Patient</div>
+                    <div id="nextPatientDisplay">
+                        <p>No patient in queue</p>
+                    </div>
+                </div>
+                
+                <!-- Queue Display -->
+                <div class="display-section">
+                    <div class="section-title">📋 Waiting Queue</div>
+                    <div id="queueCount">Patients in Queue: 0</div>
+                    <div id="queueDisplay">
+                        <p>Queue is empty</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div>
+
+        <!-- Footer Section -->
+        <footer style="margin-top: 50px; padding: 40px; background: linear-gradient(135deg, #0066cc 0%, #00b4d8 100%); border-radius: 16px; color: white; text-align: center; box-shadow: 0 8px 32px rgba(0, 102, 204, 0.15);">
+            <div style="margin-bottom: 25px;">
+                <h2 style="font-size: 2em; margin-bottom: 8px; font-weight: 700; letter-spacing: -0.5px;">⚕️ MediCare Clinic</h2>
+                <p style="font-size: 0.95em; opacity: 0.95; margin: 0; font-weight: 500;">Your Health, Our Priority</p>
+            </div>
+            
+            <div style="display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; margin: 28px 0; font-size: 0.95em; padding: 24px 0; border-top: 1px solid rgba(255, 255, 255, 0.2); border-bottom: 1px solid rgba(255, 255, 255, 0.2);">
+                <div style="min-width: 140px;">
+                    <strong style="display: block; margin-bottom: 6px; font-size: 1.05em;">📧 Email</strong>
+                    <a href="mailto:info@medicarecare.com" style="color: #ffd700; text-decoration: none; transition: all 0.3s; font-weight: 500;" onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'">info@medicarecare.com</a>
+                </div>
+                <div>
+                    <strong style="display: block; margin-bottom: 6px; font-size: 1.05em;">📍 Location</strong>
+                    <span style="font-weight: 500;">87 Sea Road, Galle , Sri Lanka</span>
+                </div>
+                <div style="min-width: 140px;">
+                    <strong style="display: block; margin-bottom: 6px; font-size: 1.05em;">📞 Phone</strong>
+                    <a href="tel:+1234567890" style="color: #ffd700; text-decoration: none; transition: all 0.3s; font-weight: 500;" onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'">+94 77 132 9786</a>
+                </div>
+            </div>
+            
+            <div style="margin: 24px 0;">
+                <strong style="font-size: 1.15em; display: block; margin-bottom: 14px; font-weight: 700;">Follow Us On</strong>
+                <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
+                    <a href="https://facebook.com/medicarecare" target="_blank" rel="noopener noreferrer" style="display: inline-flex; width: 44px; height: 44px; background: rgba(255, 255, 255, 0.2); border-radius: 10px; align-items: center; justify-content: center; color: white; text-decoration: none; font-size: 1.4em; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); font-weight: 700; border: 2px solid rgba(255, 255, 255, 0.3);" onmouseover="this.style.background='rgba(255, 255, 255, 0.35)'; this.style.transform='translateY(-3px)'; this.style.boxShadow='0 8px 20px rgba(0, 0, 0, 0.2)'" onmouseout="this.style.background='rgba(255, 255, 255, 0.2)'; this.style.transform='translateY(0)'; this.style.boxShadow='none'">
+                        f
+                    </a>
+                    <a href="https://twitter.com/medicarecare" target="_blank" rel="noopener noreferrer" style="display: inline-flex; width: 44px; height: 44px; background: rgba(255, 255, 255, 0.2); border-radius: 10px; align-items: center; justify-content: center; color: white; text-decoration: none; font-size: 1.2em; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); font-weight: 700; border: 2px solid rgba(255, 255, 255, 0.3);" onmouseover="this.style.background='rgba(255, 255, 255, 0.35)'; this.style.transform='translateY(-3px)'; this.style.boxShadow='0 8px 20px rgba(0, 0, 0, 0.2)'" onmouseout="this.style.background='rgba(255, 255, 255, 0.2)'; this.style.transform='translateY(0)'; this.style.boxShadow='none'">
+                        𝕏
+                    </a>
+                    <a href="https://instagram.com/medicarecare" target="_blank" rel="noopener noreferrer" style="display: inline-flex; width: 44px; height: 44px; background: rgba(255, 255, 255, 0.2); border-radius: 10px; align-items: center; justify-content: center; color: white; text-decoration: none; font-size: 1.4em; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); border: 2px solid rgba(255, 255, 255, 0.3);" onmouseover="this.style.background='rgba(255, 255, 255, 0.35)'; this.style.transform='translateY(-3px)'; this.style.boxShadow='0 8px 20px rgba(0, 0, 0, 0.2)'" onmouseout="this.style.background='rgba(255, 255, 255, 0.2)'; this.style.transform='translateY(0)'; this.style.boxShadow='none'">
+                        📷
+                    </a>
+                    <a href="https://linkedin.com/company/medicarecare" target="_blank" rel="noopener noreferrer" style="display: inline-flex; width: 44px; height: 44px; background: rgba(255, 255, 255, 0.2); border-radius: 10px; align-items: center; justify-content: center; color: white; text-decoration: none; font-size: 1.3em; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); font-weight: 700; border: 2px solid rgba(255, 255, 255, 0.3);" onmouseover="this.style.background='rgba(255, 255, 255, 0.35)'; this.style.transform='translateY(-3px)'; this.style.boxShadow='0 8px 20px rgba(0, 0, 0, 0.2)'" onmouseout="this.style.background='rgba(255, 255, 255, 0.2)'; this.style.transform='translateY(0)'; this.style.boxShadow='none'">
+                        in
+                    </a>
+                </div>
+            </div>
+            
+            <div style="margin-top: 20px; font-size: 0.85em; opacity: 0.9;">
+                <p style="margin-bottom: 6px; font-weight: 500;">© 2026 MediCare Clinic. All rights reserved.</p>
+                <p style="margin: 0; font-weight: 500;">Advanced Patient Management System</p>
+            </div>
+        </footer>
+    </div>
+
+  
+    <script src="js/Node.js"></script>
+    <script src="js/LinkedList.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

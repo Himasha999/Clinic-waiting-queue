@@ -1,0 +1,543 @@
+/**
+ * Clinic Queue Management System - Professional Healthcare Website
+ * Modern, enterprise-level design for official medical system
+ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #003d82;
+    --primary-light: #0052a3;
+    --primary-lighter: #e8f1f8;
+    --accent: #0099cc;
+    --accent-light: #00bfff;
+    --success: #059669;
+    --warning: #d97706;
+    --danger: #dc2626;
+    --dark: #1f2937;
+    --light: #f9fafb;
+    --border: #e5e7eb;
+    --text-dark: #111827;
+    --text-light: #6b7280;
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.1);
+    --shadow-xl: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+    background: #f0f4f8;
+    min-height: 100vh;
+    height: 100vh;
+    margin: 0;
+    padding: 0;
+    color: var(--text-dark);
+    overflow-x: hidden;
+}
+
+.container {
+    background: white;
+    width: 100%;
+    min-height: 100vh;
+    padding: 0;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ==================== HEADER ==================== */
+header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+    padding: 40px 60px;
+    color: white;
+    box-shadow: var(--shadow-lg);
+    border-bottom: 4px solid var(--accent);
+}
+
+.clinic-title {
+    font-size: 2.5em;
+    font-weight: 800;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    letter-spacing: -0.5px;
+}
+
+.clinic-title::before {
+    content: '⚕️';
+    font-size: 1.4em;
+    display: inline-block;
+}
+
+.subtitle {
+    font-size: 1.1em;
+    margin-bottom: 8px;
+    opacity: 0.95;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+}
+
+.description {
+    font-size: 0.95em;
+    opacity: 0.85;
+    margin: 0;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.6;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+/* ==================== MAIN CONTENT ==================== */
+.main-content {
+    flex: 1;
+    padding: 50px 60px;
+}
+
+/* ==================== TWO COLUMN LAYOUT ==================== */
+.two-column-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 35px;
+    max-width: 1400px;
+    margin: 0 auto;
+    width: 100%;
+}
+.input-section {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+#patientInput {
+    flex: 1;
+    padding: 14px 18px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    font-size: 1em;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    background: var(--light);
+    color: var(--text-dark);
+}
+
+#patientInput:focus {
+    outline: none;
+    border-color: var(--primary);
+    background: white;
+    box-shadow: 0 0 0 4px var(--primary-light), 0 4px 12px rgba(0, 102, 204, 0.15);
+}
+
+#patientInput::placeholder {
+    color: var(--text-light);
+}
+
+/* Modern Button Styles */
+button {
+    padding: 14px 24px;
+    font-size: 1em;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    position: relative;
+    overflow: hidden;
+}
+
+button::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+button:active::before {
+    width: 300px;
+    height: 300px;
+}
+
+#addPatientBtn {
+    background: linear-gradient(135deg, var(--success) 0%, #06b3a0 100%);
+    color: white;
+}
+
+#addPatientBtn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 24px rgba(6, 214, 160, 0.3);
+}
+
+#serveNextBtn {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    color: white;
+    width: 100%;
+}
+
+#serveNextBtn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 24px rgba(0, 102, 204, 0.3);
+}
+
+#serveNextBtn:active, #addPatientBtn:active {
+    transform: translateY(0);
+}
+
+/* Display Sections - Modern Card Design */
+.display-section {
+    margin-bottom: 28px;
+}
+
+.section-title {
+    color: var(--primary);
+    font-size: 1.2em;
+    font-weight: 700;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-size: 0.95em;
+}
+
+.section-title::before {
+    content: '';
+    width: 5px;
+    height: 24px;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    border-radius: 3px;
+}
+
+/* Queue Count Card */
+#queueCount {
+    background: linear-gradient(135deg, var(--primary-light) 0%, rgba(0, 180, 216, 0.1) 100%);
+    padding: 16px 18px;
+    border-radius: 10px;
+    border-left: 4px solid var(--primary);
+    color: var(--primary);
+    text-align: center;
+    margin-bottom: 16px;
+    font-size: 1em;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(0, 102, 204, 0.08);
+}
+
+/* Served Patient Display */
+#servedPatientDisplay {
+    background: linear-gradient(135deg, #f0fdf4 0%, rgba(6, 214, 160, 0.08) 100%);
+    border-left: 4px solid var(--success);
+    padding: 18px;
+    border-radius: 10px;
+    margin-bottom: 24px;
+    min-height: 50px;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 4px 12px rgba(6, 214, 160, 0.1);
+}
+
+#servedPatientDisplay p {
+    margin: 0;
+    font-weight: 500;
+}
+
+/* Next Patient Display */
+#nextPatientDisplay {
+    background: linear-gradient(135deg, #fff8e6 0%, rgba(247, 127, 0, 0.08) 100%);
+    border-left: 4px solid var(--warning);
+    padding: 18px;
+    border-radius: 10px;
+    margin-bottom: 24px;
+    min-height: 50px;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 4px 12px rgba(247, 127, 0, 0.1);
+    animation: gentlePulse 2s ease-in-out infinite;
+}
+
+#nextPatientDisplay p {
+    margin: 0;
+    font-weight: 500;
+}
+
+@keyframes gentlePulse {
+    0%, 100% { 
+        transform: scale(1);
+        box-shadow: 0 4px 12px rgba(247, 127, 0, 0.1);
+    }
+    50% { 
+        transform: scale(1.01);
+        box-shadow: 0 6px 16px rgba(247, 127, 0, 0.2);
+    }
+}
+
+/* Queue Display - Modern List */
+#queueDisplay {
+    background: var(--light);
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+    min-height: 140px;
+}
+
+#queueDisplay ol {
+    list-style: none;
+    color: var(--text-dark);
+}
+
+#queueDisplay li {
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    background: white;
+    border-radius: 10px;
+    border-left: 4px solid var(--secondary);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+}
+
+#queueDisplay li:hover {
+    transform: translateX(4px);
+    box-shadow: 0 4px 16px rgba(0, 102, 204, 0.12);
+}
+
+#queueDisplay li:first-child {
+    border-left-color: var(--warning);
+    background: linear-gradient(135deg, #fff8f0 0%, rgba(247, 127, 0, 0.05) 100%);
+    font-weight: 600;
+}
+
+#queueDisplay li:first-child .patient-name::before {
+    content: '▶ ';
+    color: var(--warning);
+    margin-right: 4px;
+}
+
+.patient-name {
+    flex: 1;
+    color: var(--text-dark);
+    font-weight: 600;
+    font-size: 0.95em;
+}
+
+.patient-id {
+    color: var(--text-light);
+    font-size: 0.85em;
+    margin: 0 12px;
+}
+
+#queueDisplay p {
+    color: var(--text-light);
+    text-align: center;
+    margin: 0;
+    padding: 30px 10px;
+}
+
+/* Action Buttons */
+.emergency-btn {
+    background: linear-gradient(135deg, var(--warning) 0%, #ff8c00 100%);
+    color: white;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.95em;
+    font-weight: 600;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    margin-right: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+}
+
+.emergency-btn:hover {
+    background: linear-gradient(135deg, #ff9500 0%, #ff7500 100%);
+    transform: scale(1.08);
+    box-shadow: 0 6px 16px rgba(247, 127, 0, 0.4);
+}
+
+.remove-btn {
+    background: linear-gradient(135deg, var(--danger) 0%, #c51e1e 100%);
+    color: white;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.95em;
+    font-weight: 600;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+}
+
+.remove-btn:hover {
+    background: linear-gradient(135deg, #e63030 0%, #a01a1a 100%);
+    transform: scale(1.08);
+    box-shadow: 0 6px 16px rgba(214, 40, 40, 0.4);
+}
+
+.emergency-btn:active, .remove-btn:active {
+    transform: scale(0.95);
+}
+
+#queueDisplay p {
+    color: #95a5a6;
+    text-align: center;
+    margin: 0;
+    padding: 20px 10px;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+    .container {
+        padding: 25px;
+        border-radius: 12px;
+    }
+
+    .clinic-title {
+        font-size: 2.2em;
+    }
+
+    .input-section {
+        flex-direction: column;
+    }
+
+    #addPatientBtn {
+        width: 100%;
+    }
+
+    button {
+        width: 100%;
+    }
+}
+
+/* Animations */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+#queueDisplay li {
+    animation: slideIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.container {
+    animation: fadeInUp 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--light);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--primary);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-dark);
+}
+
+/* Two Column Layout Styles */
+.two-column-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.left-panel,
+.right-panel {
+    min-height: 400px;
+}
+
+.left-panel {
+    padding-right: 20px;
+    border-right: 3px solid var(--primary-light);
+}
+
+.right-panel {
+    padding-left: 20px;
+    max-height: calc(100vh - 400px);
+    overflow-y: auto;
+}
+
+.panel-header {
+    color: var(--primary);
+    font-size: 1.4em;
+    font-weight: 700;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 3px solid var(--primary);
+    text-align: center;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+/* Responsive Design for Two Column Layout */
+@media (max-width: 1024px) {
+    .two-column-layout {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .left-panel {
+        padding-right: 0;
+        border-right: none;
+        border-bottom: 3px solid var(--primary-light);
+        padding-bottom: 30px;
+    }
+
+    .right-panel {
+        padding-left: 0;
+        max-height: none;
+        overflow-y: visible;
+    }
+}
